@@ -64,3 +64,9 @@ journey.to(bottle, {
 ```
 
 Each leg takes an equal share of the scroll distance by default. Adjust the tween durations if the sections have very different heights. Check that the space between stops stays clear of product cards and links. Test a narrow phone screen, resize halfway through, scroll back to the hero and enable reduced motion.
+
+## Mobile checks
+
+The compact menu appears at 1050 CSS pixels and below. Keep the header icon selectors scoped to direct children of `.tools` so they do not shrink or hide the menu links. Each menu row is at least 48 pixels tall. In landscape, scroll the panel to reach Contact. Tap outside or press Escape to dismiss.
+
+When changing the homepage, check the hero at 320, 360, 390 and 430 pixels wide. Check the side-to-side bottle path with the phone rotated. Test category selection, enquiry submission and the FAQ using touch. Confirm that no page scrolls sideways.
