@@ -28,10 +28,16 @@ export function SearchField({ whatsappNumber, shopName }: SearchFieldProps) {
     }
     if (!whatsappNumber) {
       setNote(
-        `WhatsApp is currently unavailable. Your enquiry: Hello ${shopName}, do you have ${medicine} in stock?`,
+        `Unsent enquiry — Hello ${shopName}, do you have ${medicine} in stock?`,
       );
       return;
     }
+    if (
+      !window.confirm(
+        "Open WhatsApp? Your medicine enquiry will be shared with WhatsApp. Review it before sending.",
+      )
+    )
+      return;
     const text = encodeURIComponent(
       `Hello ${shopName}, do you have ${medicine} in stock?`,
     );
@@ -47,6 +53,7 @@ export function SearchField({ whatsappNumber, shopName }: SearchFieldProps) {
         <input
           id="medicine-query"
           type="text"
+          maxLength={120}
           autoComplete="off"
           value={query}
           placeholder="Type a medicine name"

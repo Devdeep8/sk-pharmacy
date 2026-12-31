@@ -1,24 +1,26 @@
 # SK Pharmacy storefront
 
-Run `npm ci` and `npm run dev` to open the Next.js storefront at http://localhost:3000. Run `npm run build` to export static files into `out/`. Use `npm start` to preview the export.
+Read the [UP publication checklist](UP-COMPLIANCE.md) before release. The client preview contains fictional data.
+
+With Node 24, run `npm ci` and `npm run dev` to open the Next.js storefront at http://localhost:3000. Run `npm run build` to export static files into `out/`. Use `npm start` to preview the export.
 
 ## Storefront changes
 
 - The green storefront uses local Anton and DM Sans fonts, Lucide icons, a CSS bottle illustration and locally hosted WebP photography. See [photo sources](PHOTOS.md). The hero illustration is decorative and does not establish stock availability.
-- [Homepage](src/app/page.tsx) links customers to medicine enquiries, delivery, pickup and product categories. [HomeGuide](src/components/home-guide.tsx) adds a three-step medicine list guide and expandable answers about availability, pricing, delivery and collection. The WhatsApp availability question appears while the number is unset.
+- [Homepage](src/app/page.tsx) links customers to pharmacy disclosures, weekly stock, enquiries and visit information. [HomeGuide](src/components/home-guide.tsx) adds a three-step medicine list guide and expandable answers about availability, pricing, delivery and collection. The WhatsApp availability question appears while the number is unset.
 - [ScrollStory](src/components/scroll-story.tsx) uses GSAP ScrollTrigger to move the bottle from the center of the hero to the right of Pharmacy care and then to the left of Daily essentials and fade the capsules. Lenis smooths wheel scrolling on the homepage. Motion reveals service links. Scrolling up reverses the bottle movement.
 - [The route template](src/app/template.tsx) remounts on route changes. [Global CSS](src/app/globals.css) slides new content in from the right and fades it in over 400 ms. The header and footer stay outside the animation. The entrance also runs on initial load. Reduced motion disables the entrance, smooth scrolling and animated bottle journey.
-- Customer pages omit design-preview labels and setup instructions. Category links prefill the enquiry field. Search prepares a WhatsApp message and does not check live inventory.
+- Category links filter the dated stock table. Stock search runs locally. The preview identifies fictional records, disables external contact actions and requests no indexing.
 
 ## Shop setup
 
-Edit [shop.ts](shop.ts) and rebuild. Confirm the branch name, phone, WhatsApp number, address, delivery area, hours and stock categories before publishing. Use ten-digit Indian numbers. A blank WhatsApp field falls back to the phone number. If neither is configured, search displays an enquiry for copying and sending is unavailable. Unconfirmed contact details stay hidden.
+Replace both [shop.ts](shop.ts) and [disclosure.ts](disclosure.ts) values and rebuild. Confirm the branch name, phone, WhatsApp number, address, delivery area, hours and stock categories before publishing. Use ten-digit Indian numbers. A blank WhatsApp field falls back to the phone number. If neither is configured, search displays an enquiry for copying and sending is unavailable. Unconfirmed contact details stay hidden.
 
 For teleconsultations, set the shop kind and populate the specialities list. The site has no database or order-processing server.
 
 ## Checks
 
-Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. In the exported site, scroll down and back up on desktop and mobile. Open the FAQ with the keyboard, follow the guide to the order page, return home, and test a category link. Repeat navigation with reduced motion enabled.
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. In the exported site, scroll down and back up on desktop and mobile. Open the FAQ with the keyboard, follow the guide to the purchase page, return home, and test a category link. Repeat navigation with reduced motion enabled.
 
 ## How to move the bottle yourself
 

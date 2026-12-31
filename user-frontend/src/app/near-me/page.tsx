@@ -1,25 +1,22 @@
 import Link from "next/link";
-import { areaIsSet, shop } from "@/lib/shop";
-export const metadata = { title: "Local delivery" };
+export const metadata = { title: "Delivery enquiries" };
 export default function Delivery() {
   return (
     <section className="section">
       <div className="shell">
-        <p className="label">Delivery & pickup</p>
-        <h1>Local delivery</h1>
+        <p className="label">Local services</p>
+        <h1>Delivery enquiries</h1>
         <p className="lede">
-          {areaIsSet
-            ? "We deliver in " + shop.area + " and nearby streets."
-            : "Delivery depends on your location."}{" "}
-          Include your neighbourhood with your medicine list so the pharmacy can
-          confirm coverage. You can also request collection at the counter.
+          This site does not accept orders, prescriptions or payments. Check
+          with the pharmacy whether delivery is available for your item and
+          location.
         </p>
         <div className="actions">
-          <Link className="btn" href="/order">
-            How to order
+          <Link className="btn" href="/contact">
+            Contact the pharmacy
           </Link>
           <Link className="link" href="/visit">
-            Visit the pharmacy
+            Visit the store
           </Link>
         </div>
       </div>

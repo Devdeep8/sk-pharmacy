@@ -12,7 +12,7 @@ export function Categories() {
   return (
     <div className="cards">
       {shop.stock.map((item) => (
-        <Link key={item} href={"/search?q=" + encodeURIComponent(item)}>
+        <Link key={item} href={"/stock?category=" + encodeURIComponent(item)}>
           <div
             style={{
               backgroundImage: "url(/" + (photos[item] || "shop") + ".webp)",

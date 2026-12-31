@@ -1,3 +1,4 @@
+import { disclosure } from "../../disclosure";
 import type { Metadata, Viewport } from "next";
 import "@fontsource/anton/latin.css";
 import "@fontsource-variable/dm-sans";
@@ -7,14 +8,15 @@ import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  robots: disclosure.sample ? { index: false, follow: false } : undefined,
   title: {
     default: `${shop.name} — ${shop.kind}`,
     template: `${shop.name} — %s`,
   },
-  description: `Order medicines on WhatsApp for delivery or collection. Timings, address and phone number for ${shop.name}.`,
+  description: `Weekly stock, pharmacy registration details and visitor information for ${shop.name}.`,
   openGraph: {
     title: `${shop.name} — ${shop.kind}`,
-    description: `Order medicines on WhatsApp for delivery or collection. Timings, address and phone number for ${shop.name}.`,
+    description: `Weekly stock, pharmacy registration details and visitor information for ${shop.name}.`,
     type: "website",
     siteName: shop.name,
   },
@@ -47,6 +49,11 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        {disclosure.sample && (
+          <div className="preview">
+            Client preview · Fictional records · No sales
+          </div>
+        )}
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

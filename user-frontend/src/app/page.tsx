@@ -1,10 +1,11 @@
+import { Records } from "@/components/records";
 import { HomeGuide } from "@/components/home-guide";
 import { ScrollStory } from "@/components/scroll-story";
 import Link from "next/link";
 import {
   ArrowUpRight,
   Cross,
-  Bike,
+  IdCard,
   Store,
   MessageCircle,
   Search,
@@ -15,21 +16,21 @@ import { shop } from "@/lib/shop";
 const services = [
   {
     Icon: MessageCircle,
-    title: "WhatsApp orders",
-    href: "/order",
-    detail: "Send a medicine list or a prescription photo.",
+    title: "Stock enquiries",
+    href: "/search",
+    detail: "Ask about a medicine by name and strength.",
   },
   {
-    Icon: Bike,
-    title: "Local delivery",
-    href: "/near-me",
-    detail: "Check delivery options for your neighbourhood.",
+    Icon: IdCard,
+    title: "Pharmacy details",
+    href: "/pharmacy",
+    detail: "View licence and pharmacist information.",
   },
   {
     Icon: Store,
-    title: "Store pickup",
+    title: "Plan a visit",
     href: "/visit",
-    detail: "Collect your order at the pharmacy counter.",
+    detail: "Find the store address and opening hours.",
   },
 ];
 
@@ -44,11 +45,10 @@ export default function Home() {
             </h1>
             <div className="intro">
               <p>
-                Everyday medicines and wellness essentials from your local
-                pharmacy.
+                Check weekly stock, meet your pharmacist and plan your visit.
               </p>
               <Link className="btn" href="/stock">
-                Explore products <ArrowUpRight />
+                Browse stock <ArrowUpRight />
               </Link>
             </div>
             <div className="product" aria-hidden="true">
@@ -64,14 +64,14 @@ export default function Home() {
                   <Cross fill="currentColor" />
                   <strong>{shop.name}</strong>
                   <small>DAILY WELLNESS</small>
-                  <b>Multivitamin</b>
-                  <small>60 CAPSULES</small>
+                  <b>Everyday care</b>
+                  <small>UTTAR PRADESH</small>
                 </div>
               </div>
             </div>
-            <Link href="/search" className="seal">
-              <Search />
-              Find a medicine <ArrowUpRight />
+            <Link href="/pharmacy" className="seal">
+              <IdCard />
+              Pharmacy details <ArrowUpRight />
             </Link>
           </div>
         </section>
@@ -85,7 +85,7 @@ export default function Home() {
           <h2>
             Pharmacy care made simple.
             <br />
-            <span>From your list to your doorstep.</span>
+            <span>Start with what you need.</span>
           </h2>
           <div className="services">
             {services.map(({ Icon, title, href, detail }) => (
@@ -104,10 +104,10 @@ export default function Home() {
             <div>
               <h2>Daily essentials</h2>
               <p className="lede">
-                Choose a category below to ask about availability.
+                Select a category to filter the weekly stock list.
               </p>
               <Link className="link" href="/search">
-                Find a medicine <ArrowUpRight size={16} />
+                Ask about stock <ArrowUpRight size={16} />
               </Link>
             </div>
             <div className="landing" aria-hidden="true" />
@@ -115,11 +115,12 @@ export default function Home() {
           <Categories />
         </section>
       </ScrollStory>
+      <Records home />
       <HomeGuide />
       <section className="cta">
         <h2>Looking for a medicine?</h2>
         <Link href="/search" className="btn">
-          Search medicines <Search />
+          Prepare an enquiry <Search />
         </Link>
       </section>
     </>

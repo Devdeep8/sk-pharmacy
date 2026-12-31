@@ -1,3 +1,4 @@
+import { disclosure } from "../../disclosure";
 import { shop } from "../../shop";
 
 export { shop };
@@ -26,8 +27,9 @@ const whatsappDigits = normaliseNumber(
   isSet(shop.whatsapp) ? shop.whatsapp : shop.phone,
 );
 
-export const phoneIsSet = /^\d{10}$/.test(phoneDigits);
-export const whatsappIsSet = /^\d{10}$/.test(whatsappDigits);
+export const phoneIsSet = !disclosure.sample && /^\d{10}$/.test(phoneDigits);
+export const whatsappIsSet =
+  !disclosure.sample && /^\d{10}$/.test(whatsappDigits);
 export const addressIsSet = isSet(shop.address);
 export const areaIsSet = isSet(shop.area);
 export const hoursIsSet = isSet(shop.hours);
@@ -55,7 +57,8 @@ export function mapsHref(): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export const hasTeleconsultation = shop.specialities.length > 0;
+export const hasTeleconsultation =
+  !disclosure.sample && shop.specialities.length > 0;
 
 export interface NavItem {
   href: string;
@@ -66,10 +69,11 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { href: "/search", label: "Find a medicine", short: "Search" },
-  { href: "/order", label: "How to order", short: "Order" },
+  { href: "/pharmacy", label: "Pharmacy details", short: "Pharmacy details" },
+  { href: "/search", label: "Stock enquiry", short: "Enquiry" },
+  { href: "/order", label: "Purchase guide", short: "Purchase guide" },
   { href: "/visit", label: "Timings and location", short: "Visit" },
-  { href: "/stock", label: "Products", short: "Products" },
+  { href: "/stock", label: "Weekly stock", short: "Weekly stock" },
   { href: "/near-me", label: "Delivery", short: "Delivery" },
   ...(hasTeleconsultation
     ? [

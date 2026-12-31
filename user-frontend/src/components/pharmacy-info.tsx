@@ -1,3 +1,4 @@
+import { disclosure } from "../../disclosure";
 import Link from "next/link";
 import {
   addressIsSet,
@@ -29,9 +30,13 @@ export function PharmacyInfo({ visit = false }: { visit?: boolean }) {
               {addressIsSet && (
                 <div className="row">
                   <strong>Address</strong>
-                  <a className="link" href={mapsHref()}>
-                    {shop.address} ↗
-                  </a>
+                  {disclosure.sample ? (
+                    shop.address
+                  ) : (
+                    <a className="link" href={mapsHref()}>
+                      {shop.address} ↗
+                    </a>
+                  )}
                 </div>
               )}
               {phoneIsSet && (
@@ -61,7 +66,7 @@ export function PharmacyInfo({ visit = false }: { visit?: boolean }) {
           )}
           <div className="actions">
             <Link className="btn" href="/stock">
-              Browse products
+              Browse stock
             </Link>
             <Link className="link" href="/search">
               Prepare an enquiry

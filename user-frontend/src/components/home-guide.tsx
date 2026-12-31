@@ -5,19 +5,19 @@ import { waNumber } from "@/lib/shop";
 const questions = [
   [
     "Can I check a medicine that isn’t listed?",
-    "Yes. The product categories give an overview of the range. Use the medicine search to prepare a request with the exact name and strength. The pharmacy checks stock directly.",
+    "Yes. Use the stock enquiry page to prepare a question with the exact name and strength. Confirm availability at the counter.",
   ],
   [
     "When will I know the price?",
-    "The pharmacy confirms availability and the total amount before packing your order. You can review the details before you agree to buy.",
+    "Ask for the current price at the counter before buying. Keep the bill for your records.",
   ],
   [
     "Does the pharmacy deliver to my street?",
-    "Include your neighbourhood and postcode in your enquiry. The team can then check delivery coverage before you share a full address.",
+    "Ask at the counter about your area and the specific item. This website does not arrange delivery.",
   ],
   [
     "Can I collect my order instead?",
-    "Ask for counter pickup when you send your list. Wait for the pharmacy to confirm your order is ready before travelling.",
+    "Check availability with the pharmacy first. Bring your prescription for prescription medicines.",
   ],
 ];
 
@@ -28,7 +28,7 @@ export function HomeGuide() {
         <div className="shell info">
           <div className="shop-photo" aria-hidden="true" />
           <div>
-            <p className="label">Ordering guide</p>
+            <p className="label">Visit guide</p>
             <h2>
               Prepare your
               <br />
@@ -43,12 +43,11 @@ export function HomeGuide() {
                 Add the quantity you need for each item, one item per line.
               </li>
               <li>
-                Choose counter pickup or include your neighbourhood for local
-                delivery.
+                Bring your list and any required prescription to the counter.
               </li>
             </ol>
             <Link className="btn" href="/order">
-              How to order <ArrowUpRight />
+              Purchase guide <ArrowUpRight />
             </Link>
           </div>
         </div>
@@ -56,7 +55,7 @@ export function HomeGuide() {
       <section className="shell questions">
         <div>
           <p className="label">Frequently asked questions</p>
-          <h2>Before you order</h2>
+          <h2>Before your visit</h2>
           <Link href="/contact" className="link">
             Contact the pharmacy <ArrowUpRight size={16} />
           </Link>

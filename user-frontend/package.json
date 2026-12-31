@@ -8,7 +8,9 @@
     "start": "npx serve@latest out",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prebuild": "node check-records.mjs",
+    "check:live": "node check-records.mjs --live"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",
@@ -18,11 +20,13 @@
     "lucide-react": "^1.97.0",
     "motion": "^15.0.4",
     "next": "16.3.0",
+    "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@types/node": "^24",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
